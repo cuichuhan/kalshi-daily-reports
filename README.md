@@ -2,13 +2,13 @@
 
 按交易日归档的 Kalshi 成交、已实现盈亏与持仓报告。
 
-## Kalshi 资金、盈亏与持仓分析（2026-12-01）
+## Kalshi 资金、盈亏与持仓分析（2026-12-02）
 
-_数据生成时间：2026-12-01 19:55（美东），全部来自 Kalshi 只读 API。持仓价格是生成那一刻的报价，之后会变。_
+_数据生成时间：2026-12-02 19:57（美东），全部来自 Kalshi 只读 API。持仓价格是生成那一刻的报价，之后会变。_
 
 ## 一、入金记录
 
-![入金记录](charts/deposits-2026-12-01.png)
+![入金记录](charts/deposits-2026-12-02.png)
 
 | 时间（美东） | 类型 | 方式 | 金额 | 手续费 | 状态 |
 |---|---|---|---:|---:|---|
@@ -31,7 +31,7 @@ _数据生成时间：2026-12-01 19:55（美东），全部来自 Kalshi 只读 
 
 ## 二、已实现盈亏曲线
 
-![盈亏曲线](charts/pnl_curve-2026-12-01.png)
+![盈亏曲线](charts/pnl_curve-2026-12-02.png)
 
 | 日期（美东） | 结算盈亏 | 卖出平仓盈亏 | 当日已实现 | 累计 | 成交笔数 | 当日手续费 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -63,17 +63,18 @@ _数据生成时间：2026-12-01 19:55（美东），全部来自 Kalshi 只读 
 | 2026-11-28 | -$1,614.21（52 个市场） | -$452.75（1 个市场） | **-$2,066.96** | -$6,787.27 | 505 | $516.08 |
 | 2026-11-29 | -$498.08（34 个市场） | $0.00（0 个市场） | **-$498.08** | -$7,285.34 | 287 | $88.98 |
 | 2026-11-30 | -$0.03（7 个市场） | $0.00（0 个市场） | **-$0.03** | -$7,285.37 | 9 | $0.01 |
-| 2026-12-01 | +$0.01（3 个市场） | $0.00（0 个市场） | **+$0.01** | -$7,285.35 | 11 | $0.00 |
+| 2026-12-01 | +$0.03（12 个市场） | $0.00（0 个市场） | **+$0.03** | -$7,285.33 | 13 | $0.00 |
+| 2026-12-02 | +$0.01（5 个市场） | $0.00（0 个市场） | **+$0.01** | -$7,285.32 | 30 | $0.01 |
 
 口径：都已扣手续费。结算盈亏 = 结算赔付（含 YES/NO 配对兑付）− 该市场累计买入成本 − 累计手续费；卖出平仓用平均成本法。
 
-**对账**：现金 $1,213.87 + 持仓按买价估算市值 $0.77 = $1,214.63，减去净入金 $8,500.00，买价估值口径差额 **-$7,285.37**（不是下图官方总资产口径）。盈亏模型对照（可能因采样时差、成本口径而不同，非强制相等）：累计已实现 -$7,285.35 + 浮动 -$0.01 − 持仓已付手续费 $0.00 = -$7,285.37。
+**对账**：现金 $1,212.16 + 持仓按买价估算市值 $2.52 = $1,214.68，减去净入金 $8,500.00，买价估值口径差额 **-$7,285.32**（不是下图官方总资产口径）。盈亏模型对照（可能因采样时差、成本口径而不同，非强制相等）：累计已实现 -$7,285.32 + 浮动 +$0.01 − 持仓已付手续费 $0.01 = -$7,285.32。
 
 ## 总资产曲线（真实资产快照）
 
-![总资产曲线](charts/total_assets-2026-12-01.png)
+![总资产曲线](charts/total_assets-2026-12-02.png)
 
-采样时间：2026-12-01T19:55:14-05:00（ET）。主账户可用现金 **$1,213.8664** ＋ 官方持仓市值 **$0.77** ＝ **$1,214.6364**。
+采样时间：2026-12-02T19:56:57-05:00（ET）。主账户可用现金 **$1,212.1638** ＋ 官方持仓市值 **$2.53** ＝ **$1,214.6969**。
 
 当前未成交挂单 0 笔；冻结资金为0。
 
@@ -83,46 +84,63 @@ _数据生成时间：2026-12-01 19:55（美东），全部来自 Kalshi 只读 
 
 审计数据：`charts/total_assets.csv`、`charts/total_assets.json`；原始快照在 `data/asset_snapshots/`。
 
-**官方口径复核**：可用现金 $1,213.8664 ＋ 官方持仓市值 $0.77 ＝ 总资产 $1,214.6364。官方市值比逐仓买价估值高 $0.0030；因此两种资产口径不能混用。
+**官方口径复核**：可用现金 $1,212.1638 ＋ 官方持仓市值 $2.53 ＝ 总资产 $1,214.6969。官方市值比逐仓买价估值高 $0.0163；因此两种资产口径不能混用。
 
-总资产减外部净入金 = -$7,285.36；盈亏模型加估值差额 = -$7,285.36，对账残差 $-0.000000。仅在无子账户内部资金影响且现金覆盖完整时，此差额才可解释为整体盈亏。
+总资产减外部净入金 = -$7,285.30；盈亏模型加估值差额 = -$7,285.30，对账残差 $0.000000。仅在无子账户内部资金影响且现金覆盖完整时，此差额才可解释为整体盈亏。
 
 ## 三、当前持仓与到期时间
 
-![持仓](charts/positions-2026-12-01.png)
+![持仓](charts/positions-2026-12-02.png)
 
 | 预计到期（美东） | 市场 | 押注 | 份数 | 成本 | 均价 | 买价/卖价 | 估算市值 | 浮动盈亏 | 赢了净赚* | 隐含胜率 |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---:|
-| 2026-12-01 21:30 | St. John's wins<br>`KXNCAAMBGAME-26DEC01CLMBSJU-SJU` | YES（St. John's） | 0.10 | $0.10 | $0.990 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
-| 2026-12-01 21:30 | Maryland wins<br>`KXNCAAWBGAME-26DEC01BALLMD-MD` | YES（Maryland） | 0.10 | $0.10 | $0.990 | 0.88/0.89 | $0.09 | -$0.01 | $0.00 | 88.5% |
-| 2026-12-01 22:00 | Penn St. wins<br>`KXNCAAMBGAME-26DEC01ALBYPSU-PSU` | YES（Penn St.） | 0.10 | $0.10 | $0.960 | 0.96/0.97 | $0.10 | $0.00 | $0.00 | 96.5% |
-| 2026-12-01 22:00 | George Washington wins<br>`KXNCAAMBGAME-26DEC01SELAGW-GW` | YES（George Washington） | 0.10 | $0.10 | $0.970 | 0.98/0.99 | $0.10 | $0.00 | $0.00 | 98.5% |
-| 2026-12-01 22:00 | UCF wins<br>`KXNCAAMBGAME-26DEC01JACUCF-UCF` | YES（UCF） | 0.10 | $0.10 | $0.970 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
-| 2026-12-01 22:30 | Kansas St. wins<br>`KXNCAAWBGAME-26DEC01CARKKSU-KSU` | YES（Kansas St.） | 0.10 | $0.10 | $0.950 | 0.92/0.94 | $0.09 | $0.00 | +$0.00 | 93.0% |
-| 2026-12-01 23:00 | DePaul wins<br>`KXNCAAMBGAME-26DEC01UNADEP-DEP` | YES（DePaul） | 0.10 | $0.10 | $0.980 | 0.97/0.98 | $0.10 | $0.00 | $0.00 | 97.5% |
-| 2026-12-02 00:00 | Utah wins<br>`KXNCAAWBGAME-26DEC01USUUTAH-UTAH` | YES（Utah） | 0.10 | $0.10 | $0.990 | 0.98/0.99 | $0.10 | $0.00 | $0.00 | 98.5% |
-| **合计（8 个市场）** | | | | **$0.78** | | | **$0.77** | **-$0.01** | **+$0.02** | |
+| 2026-12-02 21:00 | Davidson wins<br>`KXNCAAWBGAME-26DEC02DAVFOR-DAV` | YES（Davidson） | 0.10 | $0.09 | $0.930 | 0.99/1.0 | $0.10 | +$0.01 | +$0.01 | 99.5% |
+| 2026-12-02 21:00 | Cornell wins<br>`KXNCAAWBGAME-26DEC02CORNIAG-COR` | YES（Cornell） | 0.10 | $0.10 | $0.970 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 21:30 | Georgetown wins<br>`KXNCAAMBGAME-26DEC02MASSLGTWN-GTWN` | YES（Georgetown） | 0.10 | $0.10 | $0.970 | 0.95/0.96 | $0.10 | $0.00 | $0.00 | 95.5% |
+| 2026-12-02 21:31 | Stony Brook wins<br>`KXNCAAMBGAME-26DEC02UMESSTON-STON` | YES（Stony Brook） | 0.10 | $0.09 | $0.940 | 0.98/0.99 | $0.10 | +$0.00 | +$0.01 | 98.5% |
+| 2026-12-02 22:00 | Rutgers wins<br>`KXNCAAWBGAME-26DEC02SPCRUTG-RUTG` | YES（Rutgers） | 0.10 | $0.10 | $0.990 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 22:00 | South Florida wins<br>`KXNCAAMBGAME-26DEC02UWFLUSF-USF` | YES（South Florida） | 0.10 | $0.10 | $0.960 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 22:00 | Butler wins<br>`KXNCAAMBGAME-26DEC02PREBUT-BUT` | YES（Butler） | 0.10 | $0.10 | $0.970 | 0.95/0.96 | $0.10 | $0.00 | $0.00 | 95.5% |
+| 2026-12-02 22:00 | Georgetown wins<br>`KXNCAAWBGAME-26DEC02MORGGTWN-GTWN` | YES（Georgetown） | 0.10 | $0.10 | $0.990 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 22:00 | Cincinnati wins<br>`KXNCAAMBGAME-26DEC02MONMCIN-CIN` | YES（Cincinnati） | 0.10 | $0.10 | $0.990 | 0.98/0.99 | $0.10 | $0.00 | $0.00 | 98.5% |
+| 2026-12-02 22:00 | Dayton wins<br>`KXNCAAMBGAME-26DEC02LMDDAY-DAY` | YES（Dayton） | 0.10 | $0.10 | $0.980 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 22:00 | Lamar wins<br>`KXNCAAMBGAME-26DEC02ULMLAM-LAM` | YES（Lamar） | 0.10 | $0.09 | $0.940 | 0.98/0.99 | $0.10 | +$0.00 | +$0.01 | 98.5% |
+| 2026-12-02 22:00 | Iona wins<br>`KXNCAAWBGAME-26DEC02IONAWAG-IONA` | YES（Iona） | 0.10 | $0.10 | $0.970 | 0.97/0.98 | $0.10 | $0.00 | $0.00 | 97.5% |
+| 2026-12-02 22:00 | Northeastern wins<br>`KXNCAAMBGAME-26DEC02HCNE-NE` | YES（Northeastern） | 0.10 | $0.09 | $0.920 | 0.99/1.0 | $0.10 | +$0.01 | +$0.01 | 99.5% |
+| 2026-12-02 22:00 | Davidson wins<br>`KXNCAAMBGAME-26DEC02DARTDAV-DAV` | YES（Davidson） | 0.10 | $0.09 | $0.910 | 0.93/0.94 | $0.09 | $0.00 | +$0.01 | 93.5% |
+| 2026-12-02 22:00 | Indiana wins<br>`KXNCAAWBGAME-26DEC02BCIND-IND` | YES（Indiana） | 0.10 | $0.10 | $0.990 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 22:00 | Maryland wins<br>`KXNCAAMBGAME-26DEC02AMERMD-MD` | YES（Maryland） | 0.10 | $0.10 | $0.950 | 0.96/0.97 | $0.10 | $0.00 | +$0.00 | 96.5% |
+| 2026-12-02 22:30 | Wisconsin wins<br>`KXNCAAWBGAME-26DEC02WMUWIS-WIS` | YES（Wisconsin） | 0.10 | $0.10 | $0.980 | 0.97/0.98 | $0.10 | $0.00 | $0.00 | 97.5% |
+| 2026-12-02 22:30 | Boston wins<br>`KXNBAGAME-26DEC02CHABOS-BOS` | YES（Boston） | 0.11 | $0.09 | $0.840 | 0.77/0.78 | $0.08 | -$0.01 | +$0.02 | 77.5% |
+| 2026-12-02 22:30 | Baylor wins<br>`KXNCAAWBGAME-26DEC02BAYUNT-BAY` | YES（Baylor） | 0.10 | $0.10 | $0.970 | 0.98/0.99 | $0.10 | $0.00 | $0.00 | 98.5% |
+| 2026-12-02 23:00 | San Antonio wins<br>`KXNBAGAME-26DEC02TORSAS-SAS` | YES（San Antonio） | 0.11 | $0.10 | $0.870 | 0.89/0.9 | $0.10 | $0.00 | +$0.01 | 89.5% |
+| 2026-12-02 23:00 | Texas St. wins<br>`KXNCAAWBGAME-26DEC02TXSTUND-TXST` | YES（Texas St.） | 0.10 | $0.10 | $0.980 | 0.96/0.98 | $0.10 | $0.00 | $0.00 | 97.0% |
+| 2026-12-02 23:00 | Richmond wins<br>`KXNCAAWBGAME-26DEC02RICHLCHI-RICH` | YES（Richmond） | 0.10 | $0.10 | $0.960 | 0.93/0.95 | $0.09 | $0.00 | $0.00 | 94.0% |
+| 2026-12-02 23:00 | Illinois St. wins<br>`KXNCAAMBGAME-26DEC02ILSTEIU-ILST` | YES（Illinois St.） | 0.10 | $0.10 | $0.950 | 0.94/0.95 | $0.09 | $0.00 | +$0.00 | 94.5% |
+| 2026-12-02 23:00 | Rice wins<br>`KXNCAAWBGAME-26DEC02GRAMRICE-RICE` | YES（Rice） | 0.10 | $0.10 | $0.990 | 0.99/1.0 | $0.10 | $0.00 | $0.00 | 99.5% |
+| 2026-12-02 23:00 | Murray St. wins<br>`KXNCAAMBGAME-26DEC02CHSMURR-MURR` | YES（Murray St.） | 0.10 | $0.10 | $0.990 | 0.98/0.99 | $0.10 | $0.00 | $0.00 | 98.5% |
+| 2026-12-02 23:00 | Oklahoma City wins<br>`KXNBAGAME-26DEC02BKNOKC-OKC` | YES（Oklahoma City） | 0.12 | $0.10 | $0.820 | 0.81/0.82 | $0.10 | $0.00 | +$0.02 | 81.5% |
+| **合计（26 个市场）** | | | | **$2.51** | | | **$2.52** | **+$0.01** | **+$0.12** | |
 
 \*赢了净赚 = 赔付 − 成本 − 该仓位已付手续费。隐含胜率取你这一边买价和卖价的中间值。预计到期取 Kalshi 的 `expected_expiration_time`。
 
 ### 分析
 
-**总敞口。** 持仓总成本 $0.78，按当前买价估算市值 $0.77，浮动 -$0.01（未扣卖出手续费）。全部押中可再净赚 +$0.02；最坏情况全部押错，亏掉 $0.78。账上现金 $1,213.87。
+**总敞口。** 持仓总成本 $2.51，按当前买价估算市值 $2.52，浮动 +$0.01（未扣卖出手续费）。全部押中可再净赚 +$0.12；最坏情况全部押错，亏掉 $2.51。账上现金 $1,212.16。
 
 **什么时候到期：**
-- **今天：** 7 个市场，成本 $0.68（占 87.3%）；最大一笔是 St. John's wins YES（St. John's），成本 $0.10，预计 2026-12-01 21:30 到期。
-- **2026-12-02：** 1 个市场，成本 $0.10（占 12.7%）；最大一笔是 Utah wins YES（Utah），成本 $0.10，预计 2026-12-02 00:00 到期。
+- **今天：** 26 个市场，成本 $2.51（占 100.0%）；最大一笔是 Rutgers wins YES（Rutgers），成本 $0.10，预计 2026-12-02 22:00 到期。
 
-**集中度。** 成本最大的三笔：St. John's wins YES（St. John's） $0.10（12.7%）；Maryland wins YES（Maryland） $0.10（12.7%）；Utah wins YES（Utah） $0.10（12.7%）。
-浮盈最大的是 UCF wins（$0.00）。
+**集中度。** 成本最大的三笔：Rutgers wins YES（Rutgers） $0.10（4.0%）；Georgetown wins YES（Georgetown） $0.10（4.0%）；Cincinnati wins YES（Cincinnati） $0.10（4.0%）。
+浮盈最大的是 Northeastern wins（+$0.01）。
 
 **确定程度（按隐含胜率）：**
-- **基本确定（≥95%）：** St. John's wins YES（St. John's）（99.5%）、UCF wins YES（UCF）（99.5%）、George Washington wins YES（George Washington）（98.5%）、Utah wins YES（Utah）（98.5%）、DePaul wins YES（DePaul）（97.5%）、Penn St. wins YES（Penn St.）（96.5%）；合计成本 $0.59。
-- **比较稳（90%–95%）：** Kansas St. wins YES（Kansas St.）（93.0%）；合计成本 $0.10。
-- **有不确定性（<90%）：** Maryland wins YES（Maryland）（88.5%）；合计成本 $0.10。
+- **基本确定（≥95%）：** Davidson wins YES（Davidson）（99.5%）、Cornell wins YES（Cornell）（99.5%）、Rutgers wins YES（Rutgers）（99.5%）、South Florida wins YES（South Florida）（99.5%）、Georgetown wins YES（Georgetown）（99.5%）、Dayton wins YES（Dayton）（99.5%）、Northeastern wins YES（Northeastern）（99.5%）、Indiana wins YES（Indiana）（99.5%）、Rice wins YES（Rice）（99.5%）、Stony Brook wins YES（Stony Brook）（98.5%）、Cincinnati wins YES（Cincinnati）（98.5%）、Lamar wins YES（Lamar）（98.5%）、Baylor wins YES（Baylor）（98.5%）、Murray St. wins YES（Murray St.）（98.5%）、Iona wins YES（Iona）（97.5%）、Wisconsin wins YES（Wisconsin）（97.5%）、Texas St. wins YES（Texas St.）（97.0%）、Maryland wins YES（Maryland）（96.5%）、Georgetown wins YES（Georgetown）（95.5%）、Butler wins YES（Butler）（95.5%）；合计成本 $1.94。
+- **比较稳（90%–95%）：** Illinois St. wins YES（Illinois St.）（94.5%）、Richmond wins YES（Richmond）（94.0%）、Davidson wins YES（Davidson）（93.5%）；合计成本 $0.28。
+- **有不确定性（<90%）：** San Antonio wins YES（San Antonio）（89.5%）、Oklahoma City wins YES（Oklahoma City）（81.5%）、Boston wins YES（Boston）（77.5%）；合计成本 $0.29。
 
 ---
-图表文件：`charts/deposits-2026-12-01.png`、`charts/pnl_curve-2026-12-01.png`、`charts/positions-2026-12-01.png`、`charts/total_assets-2026-12-01.png`；每日盈亏 `charts/pnl_daily.csv`。
+图表文件：`charts/deposits-2026-12-02.png`、`charts/pnl_curve-2026-12-02.png`、`charts/positions-2026-12-02.png`、`charts/total_assets-2026-12-02.png`；每日盈亏 `charts/pnl_daily.csv`。
 
 ## 如何新增一天
 
